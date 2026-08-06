@@ -1,0 +1,37 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+// ⚠ mixin は使わない。JEI が用意している公式 API を呼ぶだけなので、
+//    相手が中のクラスを動かしても壊れない（壊れたのがまさに Stylish Effects の mixin）。
+
+version = '1.0.0'
+group = 'net.erutobusiness'
+base { archivesName = 'stylisheffects_jeifix' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    // API 解決用。実行時は同梱しない（利用者が入れている本体に当てる）
+    compileOnly files('libs/jei.jar')
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'   : 'stylisheffects_jeifix',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : 'Stylish Effects JEI Fix',
+            'Implementation-Version': project.version
+        ])
+    }
+}

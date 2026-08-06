@@ -1,0 +1,57 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/erutobusiness"
+
+[[mods]]
+modId="stylisheffectsjeifix"
+version="1.0.0"
+displayName="Stylish Effects JEI Fix"
+authors="erutobusiness"
+description='''
+Stops JEI's item list from being pushed aside while status effects are active.
+
+JEI registers an exclusion zone for the place where vanilla draws status effect icons, so its
+item list does not overlap them. Stylish Effects replaces that vanilla display with its own and
+registers its own exclusion zone, so JEI's vanilla zone has to be removed. Stylish Effects does
+that with a mixin on mezz.jei.library.plugins.vanilla.InventoryEffectRendererGuiHandler, but JEI
+moved that class into ...vanilla.gui. on 2024-08-08 ("Move JEI out of the way of Toasts"), so the
+mixin no longer applies. The startup log shows "@Mixin target ... was not found" every launch, and
+the item list is displaced whenever the player has an effect (upstream report:
+https://github.com/Fuzss/stylisheffects/issues/17).
+
+This mod calls the official API instead: IJeiFeatures#disableInventoryEffectRendererGuiHandler(),
+reached through IModPlugin#registerAdvanced. Fuzs asked for that API himself in
+https://github.com/mezz/JustEnoughItems/issues/3168 and JEI implemented it, but Stylish Effects
+v8.0.3 still does not use it. No mixin here, so JEI moving its internals again will not break this.
+
+Once upstream uses the API this mod is unnecessary; leaving it installed does no harm.
+'''
+
+[[dependencies.stylisheffectsjeifix]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.stylisheffectsjeifix]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.stylisheffectsjeifix]]
+    modId="jei"
+    mandatory=true
+    versionRange="[15.3.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.stylisheffectsjeifix]]
+    modId="stylisheffects"
+    mandatory=false
+    versionRange="[8.0,)"
+    ordering="AFTER"
+    side="CLIENT"
