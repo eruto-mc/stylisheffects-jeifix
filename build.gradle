@@ -19,10 +19,19 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
 
+repositories {
+    // MOD の依存を取る maven。手元に jar を置かずに済ませるため（2026-08-07）
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
     // API 解決用。実行時は同梱しない（利用者が入れている本体に当てる）
-    compileOnly files('libs/jei.jar')
+    compileOnly "maven.modrinth:jei:15.21.0.140"
 }
 
 jar {
