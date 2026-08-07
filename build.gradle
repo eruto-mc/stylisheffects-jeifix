@@ -28,14 +28,17 @@ repositories {
     }
 }
 
+repositories {
+    // CurseForge の任意のファイルを取れる maven。⚠ **ファイルIDで指す**ので、
+    // Modrinth の「同じ版番号で Forge/Fabric が併存」も「版名に + が入る」も起きない。
+    maven { url = "https://cursemaven.com" }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
-    // API 解決用。実行時は同梱しない（利用者が入れている本体に当てる）
-    // ⚠ **maven にできない。** JEI は Forge 版と Fabric 版を**同じ版番号 15.21.0.140**で
-    //    公開しており、`maven.modrinth:jei:15.21.0.140` はローダーを区別できない。
-    //    実際に指定すると Fabric 版を掴み、`cannot access class_2960`（Yarn の名前）で
-    //    コンパイルが落ちる（2026-08-07 に CI で確認）。
-    compileOnly files('libs/jei.jar')
+    // JEI 15.21.0.140 の**Forge 版**。⚠ Modrinth は Forge と Fabric が同じ版番号で
+    // 区別できず Fabric 版を掴んで落ちた（cannot access class_2960）。
+    compileOnly "curse.maven:jei-238222:8512958"
 }
 
 jar {
