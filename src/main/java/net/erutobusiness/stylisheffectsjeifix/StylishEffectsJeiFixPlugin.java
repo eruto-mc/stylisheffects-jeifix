@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
  * <p>JEI は「バニラの効果アイコンが出る場所」を除外領域として登録し、自分のアイテム一覧を
  * そこから避ける。Stylish Effects はバニラの描画を自分のものに置き換えるので、
  * <b>バニラぶんの予約を消さないと、効果が付いているあいだ JEI の一覧が余分に押しやられる</b>
- * （上流の報告: <a href="https://github.com/Fuzss/stylisheffects/issues/17">stylisheffects#17</a>）。</p>
+ * （作者の置き場の報告: <a href="https://github.com/Fuzss/stylisheffects/issues/17">stylisheffects#17</a>）。</p>
  *
  * <p>Stylish Effects はその仕事を mixin でやっていたが、JEI が 2024-08-08 の
  * "Move JEI out of the way of Toasts" で当該クラスを {@code ...vanilla.gui.} 配下へ動かしたため、
@@ -30,7 +30,7 @@ import org.slf4j.LoggerFactory;
  * <p>mixin を使わないので、JEI が内部クラスを動かしても壊れない。
  * API が消えたときだけ、起動時にクラスが見つからず落ちる（そのときは本 MOD を外す）。</p>
  *
- * <p><b>上流が直したら、この MOD は要らなくなる。</b>入れたままでも害は無いが、
+ * <p><b>作者が直したら、この MOD は要らなくなる。</b>入れたままでも害は無いが、
  * Stylish Effects 側が API を使い始めたら二重に無効化するだけなので外してよい。</p>
  */
 @JeiPlugin
